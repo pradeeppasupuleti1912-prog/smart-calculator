@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7f5">
+  <meta name="description" content="A beautifully simple calculator with a helpful, private calculation assistant.">
+  <title>Calci — Smart Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="page-header">
+      <a class="brand" href="#" aria-label="Calci home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>Calci<span class="brand-period">.</span></span>
+      </a>
+      <div class="page-header-actions">
+        <span class="header-note"><span class="status-dot"></span> Ready to calculate</span>
+        <button class="icon-button" id="historyButton" type="button" aria-label="Focus calculation history">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5M12 7v5l3.5 2" />
+          </svg>
+        </button>
+        <button class="icon-button" id="themeButton" type="button" aria-label="Switch to dark theme"></button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL NUMBER WORKSPACE</p>
+        <h1>Clarity in every <span>calculation.</span></h1>
+        <p class="intro-copy">A considered space for quick answers, thoughtful details, and better decisions.</p>
+      </div>
+      <div class="mode-selector" aria-label="Calculator mode">
+        <button class="mode-button active" type="button" data-mode="standard">Standard</button>
+        <button class="mode-button" type="button" data-mode="scientific">Scientific</button>
+        <button class="mode-button" type="button" data-mode="converter">Converter</button>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="card calculator" aria-label="Calculator">
+        <div class="calculator-topline">
+          <span class="mode-label"><span class="mode-indicator"></span><span id="modeLabel">STANDARD</span></span>
+          <div class="topline-actions">
+            <button class="text-button" type="button" data-action="backspace" aria-label="Delete last character">⌫</button>
+            <button class="text-button scientific-toggle" id="scientificToggle" type="button" aria-pressed="false">
+              Scientific <span class="toggle-track" aria-hidden="true"><span></span></span>
+            </button>
+          </div>
+        </div>
+
+        <div id="calculatorWorkspace">
+          <div class="display">
+            <div class="display-meta">
+              <span id="memoryIndicator"></span>
+              <span class="keyboard-hint">KEYBOARD READY</span>
+            </div>
+            <div class="expression" id="expression" aria-live="polite"></div>
+            <div class="result" id="result" aria-live="polite">0</div>
+          </div>
+
+          <div class="memory-row" aria-label="Memory controls">
+            <button type="button" data-action="memory-clear">MC</button>
+            <button type="button" data-action="memory-recall">MR</button>
+            <button type="button" data-action="memory-add">M+</button>
+            <button type="button" data-action="memory-subtract">M−</button>
+            <button type="button" data-action="backspace" aria-label="Backspace">⌫</button>
+          </div>
+
+          <div class="scientific-keys" id="scientificKeys" hidden>
+            <button class="key key-function" type="button" data-value="sin(">sin</button>
+            <button class="key key-function" type="button" data-value="cos(">cos</button>
+            <button class="key key-function" type="button" data-value="tan(">tan</button>
+            <button class="key key-function" type="button" data-action="square">x²</button>
+            <button class="key key-function" type="button" data-value="sqrt(">√</button>
+            <button class="key key-function" type="button" data-value="^">xʸ</button>
+            <button class="key key-function" type="button" data-value="pi">π</button>
+            <button class="key key-function" type="button" data-action="reciprocal">1/x</button>
+            <button class="key key-function" type="button" data-value="ln(">ln</button>
+            <button class="key key-function" type="button" data-value="log(">log</button>
+            <button class="key key-function" type="button" data-value="e">e</button>
+            <button class="key key-function" type="button" data-value="("> ( </button>
+            <button class="key key-function" type="button" data-value=")"> ) </button>
+          </div>
+
+          <div class="keypad" id="keypad">
+            <button class="key key-muted" type="button" data-action="clear">AC</button>
+            <button class="key key-muted" type="button" data-action="sign">+/-</button>
+            <button class="key key-muted" type="button" data-action="percent">%</button>
+            <button class="key key-operator" type="button" data-value="/">÷</button>
+            <button class="key" type="button" data-value="7">7</button>
+            <button class="key" type="button" data-value="8">8</button>
+            <button class="key" type="button" data-value="9">9</button>
+            <button class="key key-operator" type="button" data-value="*">×</button>
+            <button class="key" type="button" data-value="4">4</button>
+            <button class="key" type="button" data-value="5">5</button>
+            <button class="key" type="button" data-value="6">6</button>
+            <button class="key key-operator" type="button" data-value="-">−</button>
+            <button class="key" type="button" data-value="1">1</button>
+            <button class="key" type="button" data-value="2">2</button>
+            <button class="key" type="button" data-value="3">3</button>
+            <button class="key key-operator" type="button" data-value="+">+</button>
+            <button class="key key-zero" type="button" data-value="0">0</button>
+            <button class="key" type="button" data-value=".">.</button>
+            <button class="key key-equals" type="button" data-action="equals">=</button>
+          </div>
+        </div>
+
+        <div class="converter" id="converter" hidden>
+          <label for="converterCategory">Category</label>
+          <select id="converterCategory">
+            <option value="length">Length</option>
+            <option value="mass">Mass</option>
+            <option value="temperature">Temperature</option>
+          </select>
+          <div class="converter-grid">
+            <label>From<input id="converterInput" type="number" value="1"></label>
+            <label>To<select id="converterFrom"></select></label>
+            <label>In<select id="converterTo"></select></label>
+          </div>
+          <div class="converter-result" id="converterResult">—</div>
+        </div>
+
+        <p class="calculator-footnote">Keyboard supported <span>⌨</span></p>
+      </section>
+
+      <section class="card assistant-card" aria-label="Calculation assistant">
+        <div class="assistant-header">
+          <div class="assistant-identity">
+            <span class="assistant-avatar" aria-hidden="true">✳</span>
+            <div>
+              <p class="eyebrow">CALCI ASSISTANT</p>
+              <h2>Ask anything numeric</h2>
+            </div>
+          </div>
+          <span class="assistant-status"><span class="status-dot"></span> Ready</span>
+        </div>
+        <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-relevant="additions">
+          <div class="chat-message assistant-message">
+            <span class="message-avatar" aria-hidden="true">✳</span>
+            <p>Hi there. I can work through calculations and percentages with you. What would you like to figure out?</p>
+          </div>
+        </div>
+        <div class="chat-suggestions" aria-label="Try asking">
+          <button type="button" class="chat-suggestion">What's 15% of 240?</button>
+          <button type="button" class="chat-suggestion">sqrt(144) + 8</button>
+        </div>
+        <form class="chat-form" id="chatForm">
+          <label class="visually-hidden" for="chatInput">Ask Calci Assistant</label>
+          <input id="chatInput" name="message" type="text" placeholder="Ask a calculation..." autocomplete="off" maxlength="240" required>
+          <button type="submit" aria-label="Send message">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14-7-4 14-3-6-7-1Z"/><path d="m12 13 7-8"/></svg>
+          </button>
+        </form>
+        <p class="assistant-note">Calculations stay on this device</p>
+      </section>
+
+      <aside class="card history-card" id="historyPanel" tabindex="-1" aria-label="Calculation history">
+        <div class="history-header">
+          <div><p class="eyebrow">ACTIVITY</p><h2>History</h2></div>
+          <button class="clear-history" id="clearHistory" type="button">Clear all</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+        <div class="history-footer"><span class="history-dot"></span><span id="historyFooterText">Saved locally</span></div>
+      </aside>
+    </div>
+
+    <footer class="page-footer">
+      <span>CALCI / SMART CALCULATOR</span>
+      <span>Precision built in <span class="footer-divider">·</span> Local history</span>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
